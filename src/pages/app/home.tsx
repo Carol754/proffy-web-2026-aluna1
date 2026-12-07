@@ -11,18 +11,22 @@ export function Home() {
             <div className="flex flex-col justify-center items-center row-span-3 bg-purple">
                 <header className="min-w-6xl flex justify-between mt-6">
                     <div className="flex items-center justify-center">
-                        <img src={avatar} className="h-10 w-10 rounded-full" />
+                        <img src={avatar} alt="Foto de Rafael Rocha" className="h-10 w-10 rounded-full" />
                         <h3 className='font-poppins-regular font-medium text-base text-text-purple-base ms-4'>
                             Rafael Rocha
                         </h3>
                     </div>
-                    <Link to={"/sign-in"} className='w-10 h-10 opacity-90 hover:opacity-100 bg-dark-purple flex items-center justify-center rounded-lg cursor-pointer'>
+                    <Link
+                        to={"/"}
+                        aria-label="Sair"
+                        className='w-10 h-10 opacity-90 hover:opacity-100 bg-dark-purple flex items-center justify-center rounded-lg cursor-pointer'
+                    >
                         <Power size={20} className='text-text-purple-base' />
                     </Link>
                 </header>
 
                 <div className='flex flex-row justify-between items-center min-w-6xl h-full'>
-                    <img src={logo} alt="" className='w-[434px] h-[217px]' />
+                    <img src={logo} alt="Proffy" className='w-[434px] h-[217px]' />
                     <img src={ilustra} alt="" className='w-[599px] h-[350px]' />
                 </div>
             </div>
@@ -45,7 +49,7 @@ export function Home() {
                     <div className='flex flex-row justify-center items-center gap-4'>
                         <Link
                             to={"/study"}
-                            className='flex gap-6 w-[282px] h-[104px] bg-another-purple transation: hover:bg-purple rounded-lg justify-center items-center cursor-pointer'
+                            className='flex gap-6 w-[282px] h-[104px] bg-another-purple transition hover:bg-purple rounded-lg justify-center items-center cursor-pointer'
                         >
                             <BookOpen size={40} className='text-white' />
                             <span className='font-archivo-bold text-2xl text-white'>Estudar</span>
@@ -53,7 +57,7 @@ export function Home() {
 
                         <Link
                             to={"/give-classes"}
-                            className='flex gap-6 w-[282px] h-[104px] bg-green transation: hover:bg-green-dark rounded-lg justify-center items-center cursor-pointer'
+                            className='flex gap-6 w-[282px] h-[104px] bg-green transition hover:bg-green-dark rounded-lg justify-center items-center cursor-pointer'
                         >
                             <Presentation size={40} className='text-white' />
                             <span className='font-archivo-bold text-2xl text-white'>Dar aula</span>

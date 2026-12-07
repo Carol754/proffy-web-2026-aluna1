@@ -1,4 +1,4 @@
-import type { InputHTMLAttributes } from "react";
+import type { ChangeEvent, InputHTMLAttributes } from "react";
 
 interface InputCustomProps extends InputHTMLAttributes<HTMLInputElement> {
     name: string
@@ -9,6 +9,7 @@ interface InputCustomProps extends InputHTMLAttributes<HTMLInputElement> {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     register?: any
     error?: unknown
+    mask?: (value: string) => string
 }
 
 export function InputCustom({
@@ -19,8 +20,20 @@ export function InputCustom({
     spanLabel,
     register,
     error,
+    mask,
+    onChange,
     ...rest
 }: InputCustomProps) {
+    const registered = register ? register(name) : {}
+
+    function handleChange(event: ChangeEvent<HTMLInputElement>) {
+        if (mask) {
+            event.target.value = mask(event.target.value)
+        }
+        registered.onChange?.(event)
+        onChange?.(event)
+    }
+
     return (
         <>
             <label
@@ -36,8 +49,10 @@ export function InputCustom({
             <div className="relative w-full">
                 <input
                     id={ name }
-                    {...(register ? register(name) : {})}
+                    name={ name }
+                    {...registered}
                     {...rest}
+                    onChange={handleChange}
                     className={`
                         peer
                         w-full h-[56px]
